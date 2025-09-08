@@ -32,8 +32,7 @@ wp user create  $USER_NAME \
 wp config set   --path=/mnt/wordpress \
                 WP_REDIS_HOST redis
 
-
 wp config set   --path=/mnt/wordpress \
                 WP_REDIS_PORT 6379
 
-exec php-fpm7.4 --nodaemonize
+exec php-fpm8.2 --nodaemonize

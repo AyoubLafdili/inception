@@ -1,9 +1,9 @@
-FROM debian:bullseye
+FROM debian:oldstable
 
 RUN apt update && \
     apt install -y nginx
 
-COPY site/* /var/www/html/
+COPY src/* /var/www/html/
 
 EXPOSE 80
 

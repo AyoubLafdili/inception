@@ -1,4 +1,4 @@
-FROM debian:bullseye
+FROM debian:oldstable
 
 RUN << EOF
     apt update
@@ -7,7 +7,7 @@ RUN << EOF
     php
 EOF
 
-ADD https://www.adminer.org/latest.php /usr/local/bin/adminer.php
+ADD https://www.adminer.org/latest.php /usr/local/bin/index.php
 
 EXPOSE 8080
 

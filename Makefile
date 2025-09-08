@@ -1,11 +1,12 @@
 COMPOSE_PATH = srcs/docker-compose.yml
 
-all: build
+all: run
+
+run: build
+	@ docker compose -f $(COMPOSE_PATH) up
 
 build:
 	@ docker compose -f $(COMPOSE_PATH) build
-run:
-	@ docker compose -f $(COMPOSE_PATH) up
 
 clean:
 	@ docker compose -f $(COMPOSE_PATH) down -v 

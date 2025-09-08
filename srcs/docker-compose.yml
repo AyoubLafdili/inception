@@ -48,7 +48,7 @@ services:
       retries: 2
     configs:
       - source: php_fpm_config
-        target: /etc/php/7.4/fpm/pool.d/wordpress.conf
+        target: /etc/php/8.2/fpm/pool.d/wordpress.conf
     volumes:
       - wordpress_files:/mnt/wordpress
     secrets:
@@ -139,7 +139,7 @@ services:
 
   static_site:
     build:
-      context: requirements/bonus/quote
+      context: requirements/bonus/site
     image: static_site:inc
     restart: on-failure
     container_name: static_site
@@ -159,7 +159,7 @@ configs:
   mariadbd_config:
     file: requirements/mariadb/conf/myconfig.cnf
   bonus_nginx_config:
-    file: requirements/bonus/quote/conf/nginx.conf
+    file: requirements/bonus/site/conf/nginx.conf
 
 secrets:
   db_password:

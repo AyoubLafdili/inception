@@ -1,9 +1,9 @@
-FROM debian:bullseye
+FROM debian:oldstable
 
 RUN << EOF 
 	apt update
 	apt install -y mariadb-server
-	mkdir /run/mysqld/ 
+	mkdir /run/mysqld/
 	touch /run/mariadbd.pid
 	chown -R mysql:mysql /run/mysqld /run/mariadbd.pid
 EOF
