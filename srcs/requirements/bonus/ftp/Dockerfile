@@ -3,7 +3,7 @@ FROM  debian:oldstable
 RUN << EOF
     apt update && \
     apt install -y vsftpd 
-    mkdir /var/run/empty/
+    mkdir -p /var/run/vsftpd/empty
 EOF
 
 COPY conf/* /etc/
